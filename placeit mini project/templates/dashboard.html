@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><title>Dashboard - Placeit</title>
+<style>body{font-family:'Segoe UI',Arial;background:#f2f4f7;margin:0}.nav{background:#0f2a44;color:white;padding:15px 40px;display:flex;justify-content:space-between}.nav a{color:white;text-decoration:none;margin-left:20px;font-weight:600}.wrap{max-width:900px;margin:30px auto;padding:0 20px}.card{background:white;padding:20px;border-radius:12px;margin:15px 0;box-shadow:0 4px 12px rgba(0,0,0,0.06);display:flex;justify-content:space-between;align-items:center}.btn{background:#1a73e8;color:white;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:bold}.btn-green{background:#0f9d58}</style>
+</head><body>
+<div class="nav"><div style="font-weight:bold;font-size:20px;">🎓 Placeit</div><div><a href="/my-applications">My Applications</a><a href="/logout">Logout</a></div></div>
+<div class="wrap"><h1>Welcome, {{ user }} 👋</h1><p style="color:#555;">Explore top companies hiring now and apply in one click.</p>
+{% for comp in companies %}
+<div class="card"><div><h3 style="margin:0;">{{ comp[1] }}</h3><p style="margin:5px 0;color:#555;">{{ comp[2] }} | {{ comp[3] }} | {{ comp[4] }}</p></div>
+{% if comp[1] in applied %}<button disabled style="padding:10px 20px;border-radius:8px;">✅ Applied</button>
+{% else %}<a href="/apply/{{ comp[0] }}" class="btn">Apply Now</a>{% endif %}</div>
+{% endfor %}</div>
+</body></html>

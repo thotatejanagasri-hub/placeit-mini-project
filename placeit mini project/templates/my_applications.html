@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><title>My Applications - Placeit</title>
+<style>body{font-family:'Segoe UI',Arial;background:#f2f4f7;margin:0}.nav{background:#0f2a44;color:white;padding:15px 40px;display:flex;justify-content:space-between}.nav a{color:white;text-decoration:none;margin-left:20px}.wrap{max-width:700px;margin:30px auto;background:white;padding:30px;border-radius:12px}</style>
+</head><body>
+<div class="nav"><div style="font-weight:bold;">🎓 Placeit</div><div><a href="/dashboard">Dashboard</a><a href="/logout">Logout</a></div></div>
+<div class="wrap"><h2>My Applications</h2>
+{% for app in apps %}<p style="border-bottom:1px solid #eee;padding:10px 0;"><b>{{ app[2] }}</b> - {{ app[3] }} | Status: <span style="color:#0f9d58;font-weight:bold;">{{ app[4] }}</span></p>
+{% else %}<p>You have not applied to any company yet.</p>{% endfor %}</div>
+</body></html>

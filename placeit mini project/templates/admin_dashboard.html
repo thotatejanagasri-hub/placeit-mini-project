@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><title>Admin Dashboard - Placeit</title>
+<style>body{font-family:'Segoe UI',Arial;background:#f2f4f7;margin:0}.nav{background:#0f2a44;color:white;padding:15px 40px;display:flex;justify-content:space-between}.nav a{color:white;text-decoration:none;margin-left:20px}.wrap{max-width:1000px;margin:30px auto;padding:0 20px}.cards{display:flex;gap:15px}.card{background:white;padding:20px;border-radius:12px;flex:1;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.06)}table{width:100%;background:white;border-collapse:collapse;margin-top:20px;border-radius:12px;overflow:hidden}th{background:#0f2a44;color:white;padding:12px;text-align:left}td{padding:12px;border-bottom:1px solid #eee}</style>
+</head><body>
+<div class="nav"><div style="font-weight:bold;">🎓 Placeit - Admin Panel</div><div><a href="/admin/logout">Logout</a></div></div>
+<div class="wrap">
+<h1>Admin Dashboard</h1>
+<div class="cards">
+<div class="card"><h2>{{ total_students }}</h2><p>Total Students</p></div>
+<div class="card"><h2>{{ total_apps }}</h2><p>Total Applications</p></div>
+<div class="card"><h2>{{ companies|length }}</h2><p>Total Companies</p></div>
+</div>
+
+<h2>📋 All Registered Students</h2>
+<table><tr><th>ID</th><th>Name</th><th>Email</th><th>Branch</th><th>CGPA</th></tr>
+{% for s in students %}<tr><td>{{ s[0] }}</td><td>{{ s[1] }}</td><td>{{ s[2] }}</td><td>{{ s[4] }}</td><td>{{ s[5] }}</td></tr>
+{% else %}<tr><td colspan="5">No students yet.</td></tr>{% endfor %}</table>
+
+<h2>📝 All Applications</h2>
+<table><tr><th>Student Email</th><th>Company</th><th>Role</th><th>Status</th></tr>
+{% for a in applications %}<tr><td>{{ a[1] }}</td><td>{{ a[2] }}</td><td>{{ a[3] }}</td><td style="color:green;font-weight:bold;">{{ a[4] }}</td></tr>
+{% else %}<tr><td colspan="4">No applications yet.</td></tr>{% endfor %}</table>
+</div>
+</body></html>
