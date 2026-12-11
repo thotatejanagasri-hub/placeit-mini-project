@@ -138,7 +138,36 @@ def admin_dashboard():
     c.execute("SELECT * FROM companies"); companies = c.fetchall()
     conn.close()
     return render_template('admin_dashboard.html', students=students, applications=applications, companies=companies, total_students=len(students), total_apps=len(applications))
+@app.route('/admin/update-status/<int:application_id>', methods=['POST'])
+def update_application_status(application_id):
+    if 'admin' not in session:
+        return redirect('/admin')
 
+    allowed_statuses = [
+        'Applied',
+        'Under Review',
+        'Shortlisted',
+        'Rejected',
+        'Selected'
+    ]
+
+    new_status = request.form.get('status')
+
+    if new_status not in allowed_statuses:
+        return "Invalid application status!", 400
+
+    conn = get_db()
+    c = conn.cursor()
+
+    c.execute(
+        "UPDATE applications SET status=? WHERE id=?",
+        (new_status, application_id)
+    )
+
+    conn.commit()
+    conn.close()
+
+    return redirect('/admin/dashboard')
 @app.route('/admin/logout')
 def admin_logout():
     session.pop('admin', None)
